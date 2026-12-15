@@ -20,10 +20,10 @@ class ScreenLogTest {
         assertEquals("Mode: EEG | 250 Hz, 70 channels  (recording R01) | NORMAL",
             s("mode Impedance -> Eeg (handle=5 mode=Eeg rate=250.0Hz channels=70 bufferSize=1250 dataReadyPercent=1) [recording R01]"))
         assertEquals("Mode: Idle |  | NORMAL", s("mode Eeg -> Idle (handle=5 mode=Idle rate=250.0Hz channels=70 bufferSize=1250 dataReadyPercent=1)"))
-        assertEquals("Desktop connected | 192.168.50.243 | GOOD", s("/192.168.50.243:49154 -> Controller_CreateDevice"))
-        assertNull(s("/192.168.50.243:49154 <- Amplifier_GetPower OK 6 ms"))
+        assertEquals("Desktop connected | 192.0.2.10 | GOOD", s("/192.0.2.10:49154 -> Controller_CreateDevice"))
+        assertNull(s("/192.0.2.10:49154 <- Amplifier_GetPower OK 6 ms"))
         assertNull(s("data: 207 answers (20.7/s), 1376 KB in the last 10 s; errors so far 0; desktop queue 6 KB"))
-        assertNull(s("/192.168.50.243:49154 <- DeviceManager_DeviceAttach ERROR UNAVAILABLE \"Channel shutdownNow invoked\" after 351255 ms"))
+        assertNull(s("/192.0.2.10:49154 <- DeviceManager_DeviceAttach ERROR UNAVAILABLE \"Channel shutdownNow invoked\" after 351255 ms"))
     }
 
     /** Preview: ./gradlew testDebugUnitTest -Dpreview.log=<events.log> prints the screen version of a real log. */

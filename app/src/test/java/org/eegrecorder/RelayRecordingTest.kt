@@ -32,7 +32,7 @@ import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicInteger
 
 /**
- * End-to-end test on the Mac: fake vendor app <- relay (real code) <- fake desktop.
+ * End-to-end test on the computer: fake vendor app <- relay (real code) <- fake desktop.
  * The fake vendor numbers every EEG sample in channel 0, so we can prove nothing is lost or duplicated.
  */
 class RelayRecordingTest {
@@ -342,7 +342,7 @@ class RelayRecordingTest {
 
     @Test fun stopDuringARecordingSavesAnEndImpedanceCheck() = stopWithEndCheck()
 
-    /** 2026-12-14: after a remoter restart the handle was 0, and Stop skipped the end check and the release. */
+    /** After a remoter restart the handle was 0, and Stop skipped the end check and the release. */
     @Test fun stopWithHandleZeroAlsoChecksAndReleases() { vendor.handle = 0; stopWithEndCheck() }
 
     private fun stopWithEndCheck() {

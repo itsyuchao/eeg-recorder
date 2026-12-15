@@ -72,10 +72,8 @@ class RelayService : Service() {
             wifiLock = applicationContext.getSystemService(WifiManager::class.java)
                 .createWifiLock(WifiManager.WIFI_MODE_FULL_LOW_LATENCY, "eegrec:relay")
                 .apply { setReferenceCounted(false); acquire() }
-            // Keeps the phone hearing multicast/broadcast (mDNS discovery queries, address lookups) for the whole
-            // session. Android's NsdService holds such a lock only while the recorder is on screen; without any lock
-            // the phone stays on Wi-Fi but cannot be discovered (2026-12-08: it worked only while Wireless debugging,
-            // which holds its own lock, was on).
+            // Keeps the phone discoverable (mDNS) for the whole session: Android itself holds such a lock only while the
+            // app is on screen.
             multicastLock = applicationContext.getSystemService(WifiManager::class.java)
                 .createMulticastLock("eegrec:mdns")
                 .apply { setReferenceCounted(false); acquire() }

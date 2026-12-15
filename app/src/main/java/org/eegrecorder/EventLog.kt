@@ -16,7 +16,7 @@ import java.util.concurrent.LinkedBlockingQueue
  * events file (if a session is open), and to a short in-memory list for the screen.
  *
  * Files are written by a background thread with the files kept open, so logging never delays
- * a request (in milestone 1, writing each line directly cost the relay several ms per request).
+ * a request (writing each line directly cost the relay several ms per request).
  * Times are UTC, like the vendor's log, so the two can be compared line by line.
  */
 object EventLog {

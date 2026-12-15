@@ -5,7 +5,7 @@ package org.eegrecorder
  *
  * The desktop's "Record" is invisible to the phone, but it always shows up as a short impedance check:
  *   EEG -> Impedance (~3 s) -> EEG   at the start and again at the end of a recording.
- * The phone saves only from a start marker to the end marker (user decision 2026-12-07):
+ * The phone saves only from a start marker to the end marker:
  *   - impedance 2.5–3.5 s           -> marker
  *   - impedance 3.5–4 s             -> marker, flagged "uncertain marker" (never miss a recording)
  *   - shorter than 2.5 s / over 4 s -> not a marker (e.g. a normal impedance check)
@@ -19,7 +19,7 @@ class Recorder(
     data class Config(
         val minMs: Long = 2_500,
         val maxMs: Long = 3_500,
-        val uncertainMaxMs: Long = 4_000, // was 8 s; 4 s since 2026-12-08 (Wi-Fi delay is small, avoid false starts)
+        val uncertainMaxMs: Long = 4_000, // kept short to avoid false starts
         val maxImpedanceBufferBytes: Long = 256L shl 20,
     )
 

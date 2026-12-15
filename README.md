@@ -1,35 +1,43 @@
 # EEG Recorder
 
-An Android app that keeps a complete copy of every EEG recording on the phone when you record with an ANT Neuro
-eego™ amplifier through the **eego remote** app.
+An Android app that keeps a copy of each recording on the phone when you record with an ANT Neuro eego™ amplifier
+through the **eego remote** app.
 
 ## Why
 
-To prevent data loss when Wi-Fi drops.
+To reduce data loss when Wi-Fi drops.
 
 With **eego remote**, the amplifier plugs into a phone and the desktop software receives the data over Wi-Fi. When the
-Wi-Fi drops for more than a few seconds, the desktop loses samples.
+Wi-Fi drops for more than a few seconds, the desktop can lose samples.
 
 ## How it works
 
 EEG Recorder runs on the same phone, between **eego remote** and the desktop.
 
 ```
-amplifier ─USB─→ eego remote ─→ EEG Recorder ─┬─→ phone storage (complete copy)
+amplifier ─USB─→ eego remote ─→ EEG Recorder ─┬─→ phone storage (local copy)
                                               └─→ Wi-Fi ─→ desktop (live view and control)
 ```
 
-- It saves every recording on the phone.
-- It passes all desktop commands and data through unchanged while the Wi-Fi is stable.
-- If the desktop disconnects, it keeps the amplifier and the phone copy continues without a break.
-- Samples keep the amplifier's time stamps and triggers are saved, so both copies line up.
+- It keeps a copy of each recording on the phone.
+- It relays commands from the desktop and data to the desktop.
+- If the desktop disconnects, it is designed to keep the amplifier recording, and the phone copy continues.
+- It saves the amplifier's time stamps and triggers, so the copies can be aligned.
 
-**Trade-off:** the desktop does not reconnect and resume by itself. After a Wi-Fi drop, stop on the phone and on the
-desktop, reconnect, and start a new recording.
+**Trade-off:** the desktop does not resume by itself. After a Wi-Fi drop, stop on the phone and on the desktop,
+reconnect, and start a new recording.
+
+## Tested setup
+
+- Amplifier: EE-225, 70 channels, 500 and 1000 Hz
+- Phone: Samsung Galaxy S25 FE, Android 16 and 17
+- **eego remote** 2.0.2.1355
+
+Other setups are untested.
 
 ## Requirements
 
-- An Android 11+ phone with **eego remote** installed and working with your amplifier (from ANT Neuro, not included).
+- An Android 11+ phone with **eego remote** installed and working with your amplifier (not included).
 - The phone and the desktop on the same Wi-Fi.
 
 ## Install
@@ -43,20 +51,20 @@ desktop, reconnect, and start a new recording.
 1. Plug in the amplifier and open **eego remote**.
 2. Open EEG Recorder, enter a subject ID (optional) and tap **Start**.
 3. On the desktop, connect to the amplifier whose name ends in **`-PICKME`**.
-4. Record on the desktop as usual.
+4. Record on the desktop as usual. Check that the phone shows *Recording*.
 5. Stop on the desktop, or tap **Stop** on the phone (it first saves a 3 s impedance check).
 
-The phone saves recordings only, not previews. It finds them from the ~3 s impedance check the desktop runs at the start
-and end of each recording.
+The phone detects a recording from the ~3 s impedance check the desktop runs at its start and end. Previews are not
+saved. If the phone does not show *Recording*, it is not saving.
 
 An amber message ("Desktop lost", "Amplifier unplugged") means: stop on both, reconnect, start again.
 
 ## Files
 
-Each session is saved in `Documents/eeg-recorder/<subject ID>_<date>-<time>/`. Per recording (R01, R02, …) there are the
-start and end impedance checks and the EEG in 5-minute files, plus `session.json` and `events.log`.
+Sessions are saved in `Documents/eeg-recorder/<subject ID>_<date>-<time>/`. Each recording (R01, R02, …) has its start
+and end impedance checks and the EEG in 5-minute files. `session.json` and `events.log` describe the session.
 
-To convert to BrainVision (`.vhdr`, `.vmrk`, `.eeg`), with triggers and any gaps marked, copy the folder to a computer:
+To convert to BrainVision, copy the folder to a computer and run:
 
 ```sh
 pip install -r tools/requirements.txt
@@ -65,9 +73,8 @@ python tools/eeg_export.py <session folder>
 
 ## Troubleshooting
 
-- **The desktop lists no `-PICKME` amplifier.** Check that EEG Recorder shows *Relaying*. If the desktop lists no
-  amplifier at all, not even **eego remote**'s own, the problem is between the desktop and the phone: check that both
-  are on the same Wi-Fi, and restart the desktop software.
+**No `-PICKME` amplifier on the desktop:** check that EEG Recorder shows *Relaying*. If **eego remote**'s own entry is
+missing too, check that both devices are on the same Wi-Fi and restart the desktop software.
 
 ## Build
 
@@ -75,15 +82,13 @@ python tools/eeg_export.py <session folder>
 cd app && ./gradlew assembleDebug
 ```
 
-## License and disclaimer
+## Disclaimer
 
-The code is released under the [MIT License](LICENSE).
+Research use only. Not a medical device and not for clinical or diagnostic use. Provided as is. Test it with your own
+setup and check your recordings before relying on it.
 
-This project is not affiliated with, endorsed by, or supported by ANT Neuro or eemagine Medical Imaging Solutions GmbH.
-eego™ is a trademark of its respective owner and is used here only to identify compatible hardware and software. The
-**eego remote** app, the eego SDK and their documentation have their own terms and are not included. EEG Recorder is
-research software, not a medical device, and is provided as is: validate it for your own use.
+Not affiliated with or endorsed by ANT Neuro. eego is a trademark of its owner.
 
-## Credits
+## License
 
-Developed at Suthana Lab, Duke University for EEG research use.
+[MIT](LICENSE). Developed at Suthana Lab, Duke University for EEG research use.

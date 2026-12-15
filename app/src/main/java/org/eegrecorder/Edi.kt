@@ -5,10 +5,10 @@ import java.io.ByteArrayInputStream
 import java.io.InputStream
 
 /**
- * The vendor's gRPC interface (service "EdigRPC.gen.EdigRPC", proto DDE-OP-3755 / APK 2.0.2.1355).
+ * The vendor's gRPC interface (service "EdigRPC.gen.EdigRPC"): only the names and field numbers needed to talk to it.
  *
  * Messages are handled as raw bytes: the relay forwards them unchanged, so the desktop sees
- * exactly what the vendor app sent, including fields our proto copy doesn't know about.
+ * exactly what the vendor app sent, including fields this app doesn't know about.
  */
 object Edi {
     const val SERVICE = "EdigRPC.gen.EdigRPC"
@@ -68,7 +68,7 @@ object Edi {
      * The desktop merges devices with the same serial into one list entry. So towards the desktop
      * the recorder shows the amplifier as "<real serial>-PICKME" (the one to pick on the desktop: it goes through
      * the recorder, so the phone keeps a copy), and removes the suffix again in requests going to the remoter.
-     * The remoter and the phone's own records always see the real serial. (Was "-R" until 2026-12-08.)
+     * The remoter and the phone's own records always see the real serial.
      */
     const val SERIAL_SUFFIX = "-PICKME"
 

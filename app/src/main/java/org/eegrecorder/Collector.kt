@@ -16,7 +16,7 @@ import java.util.concurrent.atomic.AtomicLong
  *
  * The desktop's own GetFrame requests are answered from that queue. So a Wi-Fi gap only delays
  * the desktop; the phone keeps collecting. One thread does all polling, so requests to the
- * vendor app never overlap (it handles them one at a time anyway).
+ * vendor app never overlap.
  */
 class Collector(
     private val vendor: Channel,
@@ -167,7 +167,7 @@ class Collector(
                     Status.Code.UNAVAILABLE, Status.Code.DEADLINE_EXCEEDED, Status.Code.CANCELLED,
                 )
                 if (!transport) enqueue(Item.Error(e.status))
-                // Never re-ask at once after an error: on 2026-12-08 a lost handle gave 38,000 errors in 2.6 min.
+                // Never re-ask at once after an error: a lost handle once gave 38,000 errors in 2.6 min.
                 Thread.sleep(ERROR_PAUSE_MS)
             } catch (e: Exception) {
                 errors.incrementAndGet()

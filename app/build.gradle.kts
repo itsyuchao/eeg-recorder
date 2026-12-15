@@ -48,7 +48,7 @@ android {
 }
 
 dependencies {
-    // Few dependencies on purpose (see CLAUDE.md): gRPC over OkHttp, no generated code yet.
+    // Few dependencies on purpose: gRPC over OkHttp, no generated code.
     implementation("io.grpc:grpc-okhttp:1.86.0")
     implementation("io.grpc:grpc-stub:1.86.0")
 

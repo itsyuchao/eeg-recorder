@@ -91,7 +91,7 @@ class RelayServer(
             .fallbackHandlerRegistry(UnknownMethodLogger())
             // Asks for the remoter's keepalive (ping every 1 s, give up after 1 s), but grpc-java raises the ping
             // time to its minimum of 10 s: a silent desktop is noticed after about 11 s (remoter: about 2 s).
-            // So Wi-Fi breaks up to about 10 s don't end the desktop's connection (measured 2026-12-08: 11 s).
+            // So Wi-Fi breaks up to about 10 s don't end the desktop's connection (measured: 11 s).
             .keepAliveTime(1, TimeUnit.SECONDS)
             .keepAliveTimeout(1, TimeUnit.SECONDS)
             // Never punish the desktop for pinging often (the vendor app allows it too).
@@ -153,7 +153,7 @@ class RelayServer(
             "Controller_CreateDevice" -> {
                 req = rewriteOrKeep(original, Edi::serialToVendor)
                 if (collector.active) {
-                    // No reconnecting (user decision 2026-12-08): the phone keeps the amplifier and records on;
+                    // No reconnecting by design: the phone keeps the amplifier and records on;
                     // the remoter answers "Amplifier in use", which goes back to the desktop unchanged.
                     RelayState.desktopLost = true
                     EventLog.logRepeating("reconnect", "desktop tried to reconnect during streaming: refused by the remoter (amplifier in use)")
@@ -246,7 +246,7 @@ class RelayServer(
     // The vendor app treats the end of a client's NotifyEvent stream as "this client has left": it then drops
     // that client's amplifier handle ("abandoning ... kicking" in its log), and every GetFrame fails with
     // "not found: amplifier with id N". When the desktop's NotifyEvent was simply forwarded, a Wi-Fi drop
-    // cancelled it and so ended the phone recording too (a test session on 2026-12-08).
+    // cancelled it and so ended the phone recording too.
     // So the phone opens one NotifyEvent per amplifier handle to the vendor app (when the desktop first asks,
     // as before) and keeps it open until that handle is released (Dispose) or the relay stops. The desktop's
     // NotifyEvent calls get the vendor's notifications from it, unchanged; a desktop that leaves only ends its own call.
