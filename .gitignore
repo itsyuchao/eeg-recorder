@@ -1,0 +1,12 @@
+vendor/*
+.DS_Store
+data/*
+
+# Release signing: never commit
+keystore.properties
+*.jks
+*.keystore
+
+# Built apps go to GitHub Releases, never into git
+*.apk
+*.aab
