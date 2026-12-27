@@ -71,6 +71,10 @@ pip install -r tools/requirements.txt
 python tools/eeg_export.py <session folder>
 ```
 
+This also writes `<session>_impedance.csv`: the start and end impedance values of every recording, per channel.
+Channel names come from `tools/channels.csv` (63 EEG + EOG + 6 bipolar); any recording without exactly these 70 channels
+stops with an error.
+
 ## Troubleshooting
 
 **No `-PICKME` amplifier on the desktop:** check that EEG Recorder shows *Relaying*. If **eego remote**'s own entry is
